@@ -40,6 +40,23 @@
  #count{font-size:14px}
  .cards .hero{justify-content:center}
 }
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.actions button,#share-panel button,#wa{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:24px;border:1px solid #cfc3b2;width:auto;height:auto;min-height:44px;padding:9px 16px;font:16px system-ui;color:#172f44}
+.actions button:hover,#share-panel button:hover{background:#f6ecdc}
+.actions .heart[aria-pressed=true]{color:#ac303b;background:#ffece9;border-color:#eab4af}
+.heart[aria-pressed=true] svg{fill:currentColor}
+.cards #favorites{padding:22px 0 0;margin-top:22px;border:0;border-radius:0;border-top:1px solid #dac9b6;box-shadow:none}
+#favorites h3{color:#ac303b;font-size:22px;margin:0 0 12px}
+#favorites a{display:block;font-size:18px;padding:9px 0}
+#notice:not(:empty){position:fixed;z-index:5;bottom:calc(85px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#172f44;color:white;padding:12px 18px;font:15px system-ui;border-radius:15px;width:max-content;max-width:92vw;pointer-events:none}
+#share-panel{background:#fffcf5;border:none;border-radius:20px;color:#172f44;padding:26px;width:min(92vw,425px)}
+#share-panel::backdrop{background:#101e2b90}
+#share-panel h2{padding-right:45px;margin:5px 0 24px}
+#share-panel #close-share{position:absolute;top:14px;right:15px;padding:0;width:42px;font-size:24px;border:none}
+#share-panel #wa,#share-panel #native,#share-panel #copy{display:flex;width:100%;margin:10px 0}
+#share-panel #wa{background:#176449;color:white;border:none}
+#link{display:block;width:100%;border:1px solid #d8cbb9;border-radius:8px;background:white;padding:12px 8px;color:#415460;font-size:14px}
+#feedback{font:15px system-ui}
 </style>
 <body id="top">
 <header><a href="../index.html" lang="en">← Anand Rai</a><div class="tools"><a href="#contents">अनुक्रम</a><button aria-label="अक्षर छोटे करें" id="less">अ−</button><button aria-label="अक्षर बड़े करें" id="more">अ+</button></div></header>
@@ -103,6 +120,16 @@ function adjust(delta){
 less.onclick=()=>adjust(-1);more.onclick=()=>adjust(1);
 </script>
 
+<div role="status" id="notice"></div>
+<dialog id="share-panel" aria-labelledby="share-title">
+<button id="close-share" aria-label="बंद करें" autofocus>×</button>
+<h2 id="share-title"></h2>
+<a id="wa" rel="noopener noreferrer" target="_blank">WhatsApp पर भेजें</a>
+<button id="native">अन्य ऐप में शेयर करें</button>
+<input readonly id="link" aria-label="कविता का लिंक">
+<button id="copy">लिंक कॉपी करें</button>
+<div role="status" id="feedback"></div>
+</dialog>
 <aside id="pager" aria-label="पन्ने" hidden><span id="track"></span><div><a id="prev">← पिछला</a><span id="count" aria-live="polite"></span><a id="next">अगला →</a></div></aside>
 <script>
 const $=s=>document.querySelector(s);
@@ -115,7 +142,92 @@ document.body.classList.add('cards');
 const num=n=>String(n).replace(/[0-9]/g,c=>'०१२३४५६७८९'[+c]);
 const href=i=>i===0?'#top':'#'+pages[i].id;
 let idx=0;
+const favorites = document.createElement('section');
+favorites.id='favorites';
+contents.insertBefore(favorites,back);
+const key='khwaab:liked:';
+const poems=pages.slice(2);
+const liked=new Set();
+const panel=$('#share-panel');
+const icon=path=>'<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+path+'</svg>';
+const heart=icon('<path d="M12 21 3 12C-2 5 7 0 12 6 17 0 26 5 21 12Z"/>');
+const send=icon('<path d="M8 11 16 6M8 13 16 18"/><circle cx="5" cy="12" r="3"/><circle cx="19" cy="5" r="3"/><circle cx="19" cy="19" r="3"/>');
+const opening=p=>p.querySelector('.lines p').firstChild.textContent;
+function refresh(){
+ favorites.replaceChildren();
+ favorites.hidden=!liked.size;
+ if(!liked.size)return;
+ const title=document.createElement('h3');
+ title.textContent='मेरी पसंद · '+num(liked.size);
+ favorites.append(title);
+ for(const p of poems){
+  if(!liked.has(p.id))continue;
+  const a=document.createElement('a');
+  a.href='#'+p.id;a.textContent=num(p.id.slice(1))+'　'+opening(p);
+  favorites.append(a);
+ }
+}
+let timer;
+function notifyReader(s){
+ const msg=$('#notice');msg.textContent=s;clearTimeout(timer);
+ timer=setTimeout(()=>msg.textContent='',2600);
+}
+function paint(p){
+ const on=liked.has(p.id),btn=p.querySelector('.heart');
+ btn.setAttribute('aria-pressed',String(on));
+ btn.querySelector('span').textContent=on?'पसंद है':'पसंद';
+}
+function sharePoem(p){
+ const url='https://raianand1991.github.io/poetry/#'+p.id;
+ const text=p.querySelector('.lines').innerText.trim()+'\n\n— आनंद राय · ख़्वाब की खिड़की से';
+ $('#share-title').textContent=opening(p)+'…';
+ $('#wa').href='https://wa.me/?text='+encodeURIComponent(text+'\n'+url);
+ const input=$('#link');input.value=url;
+ const native=$('#native');
+ native.hidden=typeof navigator.share!=='function';
+ native.onclick=async()=>{
+  try{await navigator.share({title:document.title,text,url});panel.close()}
+  catch(e){if(e.name!=='AbortError')$('#feedback').textContent='नीचे दिया लिंक कॉपी करें।'}
+ };
+ $('#feedback').textContent='';
+ $('#copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText(url);panel.close();notifyReader('लिंक कॉपी हो गया।')}
+  catch{input.focus();input.select();$('#feedback').textContent='चुना हुआ लिंक कॉपी करें।'}
+ };
+ panel.showModal();
+}
+for(const p of poems){
+ const bar=document.createElement('div');bar.className='actions';
+ bar.innerHTML='<button class="heart">'+heart+'<span></span></button><button class="share">'+send+'शेयर करें</button>';
+ p.querySelector('.lines').after(bar);
+ try{if(localStorage.getItem(key+p.id)==='1')liked.add(p.id)}catch{}
+ paint(p);
+ bar.querySelector('.heart').onclick=()=>{
+  const on=!liked.has(p.id);
+  if(on)liked.add(p.id);else liked.delete(p.id);
+  paint(p);refresh();
+  try{
+   if(on)localStorage.setItem(key+p.id,'1');else localStorage.removeItem(key+p.id);
+   notifyReader(on?'इस ब्राउज़र में “मेरी पसंद” में जोड़ा गया।':'“मेरी पसंद” से हटाया गया।');
+  }catch{notifyReader('पसंद केवल इस सत्र तक रहेगी।')}
+ };
+ bar.querySelector('.share').onclick=()=>sharePoem(p);
+}
+refresh();
+window.addEventListener('storage',e=>{
+ if(e.key!==null&&!e.key.startsWith(key))return;
+ for(const p of poems){
+  if(e.key!==null&&e.key!==key+p.id)continue;
+  if(e.newValue==='1')liked.add(p.id);else liked.delete(p.id);
+  paint(p);
+ }
+ refresh();
+});
+
+$('#close-share').onclick=()=>panel.close();
 function show(){
+ if(panel.open)panel.close();
+ $('#notice').textContent='';
  const id=location.hash.slice(1),menu=id==='contents';
  if(!menu)idx=Math.max(0,pages.findIndex(e=>e.id===id));
  pages.forEach((e,i)=>e.hidden=menu||i!==idx);
@@ -141,12 +253,12 @@ window.addEventListener('hashchange',show);
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 show();
 function turn(direction){
- if(!contents.hidden||window.getSelection().toString())return;
+ if(panel.open||!contents.hidden||window.getSelection().toString())return;
  const i=idx+direction;
  if(i>=0&&i<pages.length)location.hash=href(i);
 }
 document.addEventListener('keydown',e=>{
- if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
+ if(panel.open||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
  if(e.key==='ArrowLeft')turn(-1);
  if(e.key==='ArrowRight')turn(1);
  if(e.key==='Escape'&&!contents.hidden)location.hash=href(idx);
