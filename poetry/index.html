@@ -58,6 +58,8 @@
 #share-panel #wa{background:#176449;color:white;border:none}
 #link{display:block;width:100%;border:1px solid #d8cbb9;border-radius:8px;background:white;padding:12px 8px;color:#415460;font-size:14px}
 #feedback{font:15px system-ui}
+.actions .heart{width:auto;min-width:60px;border-radius:24px;padding:0 12px;gap:7px;font:16px system-ui;font-variant-numeric:tabular-nums}
+.heart[aria-busy=true]{cursor:progress}
 </style>
 <body id="top">
 <header><a href="../index.html" lang="en">← Anand Rai</a><div class="tools"><a href="#contents">अनुक्रम</a><button aria-label="अक्षर छोटे करें" id="less">अ−</button><button aria-label="अक्षर बड़े करें" id="more">अ+</button></div></header>
@@ -173,6 +175,69 @@ function notifyReader(s){
  const msg=$('#notice');msg.textContent=s;clearTimeout(timer);
  timer=setTimeout(()=>msg.textContent='',2600);
 }
+const api='https://khwaab-poem-likes.joint-plant-3269.chatgpt.site/likes';
+const counts=new Map();
+const sessionTokens=new Map();
+let reading=false, revision=0;
+function setTotal(p,n){
+ counts.set(p.id,n);
+ const button=p.querySelector('.heart');
+ button.querySelector('.total').textContent=n;
+ button.setAttribute('aria-label','पसंद · '+n);
+}
+async function readCounts(){
+ if(reading||document.hidden||idx<2||!contents.hidden)return;
+ reading=true;
+ const snapshot=revision;
+ try{
+  const res=await fetch(api,{credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000)});
+  if(!res.ok)return;
+  const data=await res.json();
+  if(snapshot!==revision||!Array.isArray(data.counts)||data.counts.length!==poems.length)return;
+  data.counts.forEach((n,i)=>{if(Number.isSafeInteger(n)&&n>=0)setTotal(poems[i],n)});
+ }catch{}finally{reading=false}
+}
+function tokenFor(id){
+ if(sessionTokens.has(id))return sessionTokens.get(id);
+ const storageKey='khwaab:anonymous:'+id;
+ let token;
+ try{token=localStorage.getItem(storageKey)}catch{}
+ if(!token){
+  token=crypto.randomUUID();
+  try{localStorage.setItem(storageKey,token)}catch{}
+ }
+ sessionTokens.set(id,token);
+ return token;
+}
+async function vote(p){
+ const button=p.querySelector('.heart');
+ if(button.disabled)return;
+ button.disabled=true;
+ button.setAttribute('aria-busy','true');
+ const on=!liked.has(p.id);
+ const poem=Number(p.id.slice(1));
+ let previous;
+ try{previous=localStorage.getItem(key+p.id)}catch{}
+ try{
+  // Old local-only favourites remain private until the reader chooses to like again.
+  if(on||previous!=='1'){
+   const res=await fetch(api,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',
+    body:JSON.stringify({poem,token:tokenFor(p.id),liked:on}),signal:AbortSignal.timeout(15000)});
+   if(!res.ok)throw Error();
+   const data=await res.json();
+   if(data.poem!==poem||!Number.isSafeInteger(data.count)||data.count<0)throw Error();
+   revision++;
+   setTotal(p,data.count);
+  }
+  if(on)liked.add(p.id);else liked.delete(p.id);
+  paint(p);refresh();
+  try{
+   if(on)localStorage.setItem(key+p.id,'public');else localStorage.removeItem(key+p.id);
+  }catch{notifyReader('इस ब्राउज़र में पसंद केवल इस सत्र तक रहेगी।')}
+ }catch{
+  notifyReader('पसंद की पुष्टि नहीं हो सकी। फिर कोशिश करें।');
+ }finally{button.disabled=false;button.removeAttribute('aria-busy')}
+}
 function paint(p){
  const on=liked.has(p.id),btn=p.querySelector('.heart');
  btn.setAttribute('aria-pressed',String(on));
@@ -198,19 +263,11 @@ function sharePoem(p){
 }
 for(const p of poems){
  const bar=document.createElement('div');bar.className='actions';
- bar.innerHTML='<button class="heart" aria-label="पसंद">'+heart+'</button><button class="share" aria-label="शेयर करें">'+send+'</button>';
+ bar.innerHTML='<button class="heart" aria-label="पसंद">'+heart+'<span class="total" aria-hidden="true">–</span></button><button class="share" aria-label="शेयर करें">'+send+'</button>';
  p.querySelector('.lines').after(bar);
- try{if(localStorage.getItem(key+p.id)==='1')liked.add(p.id)}catch{}
+ try{if(['1','public'].includes(localStorage.getItem(key+p.id)))liked.add(p.id)}catch{}
  paint(p);
- bar.querySelector('.heart').onclick=()=>{
-  const on=!liked.has(p.id);
-  if(on)liked.add(p.id);else liked.delete(p.id);
-  paint(p);refresh();
-  try{
-   if(on)localStorage.setItem(key+p.id,'1');else localStorage.removeItem(key+p.id);
-   notifyReader(on?'इस ब्राउज़र में “मेरी पसंद” में जोड़ा गया।':'“मेरी पसंद” से हटाया गया।');
-  }catch{notifyReader('पसंद केवल इस सत्र तक रहेगी।')}
- };
+ bar.querySelector('.heart').onclick=()=>vote(p);
  bar.querySelector('.share').onclick=()=>sharePoem(p);
 }
 refresh();
@@ -218,10 +275,10 @@ window.addEventListener('storage',e=>{
  if(e.key!==null&&!e.key.startsWith(key))return;
  for(const p of poems){
   if(e.key!==null&&e.key!==key+p.id)continue;
-  if(e.newValue==='1')liked.add(p.id);else liked.delete(p.id);
+  if(['1','public'].includes(e.newValue))liked.add(p.id);else liked.delete(p.id);
   paint(p);
  }
- refresh();
+ refresh();readCounts();
 });
 
 $('#close-share').onclick=()=>panel.close();
@@ -244,6 +301,7 @@ function show(){
    $('#count').textContent=idx===1?'भूमिका':num(idx-1)+' / '+num(pages.length-2);
    $('#track').style.width=100*(idx-1)/(pages.length-2)+'%';
  }
+ if(idx>=2&&!menu&&!counts.size)readCounts();
  const current=menu?contents:pages[idx];
  current.tabIndex=-1;
  if(!pager.contains(document.activeElement)||pager.hidden)current.focus({preventScroll:true});
@@ -252,6 +310,9 @@ function show(){
 window.addEventListener('hashchange',show);
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 show();
+setInterval(readCounts,15000);
+document.addEventListener('visibilitychange',readCounts);
+window.addEventListener('online',readCounts);
 function turn(direction){
  if(panel.open||!contents.hidden||window.getSelection().toString())return;
  const i=idx+direction;
