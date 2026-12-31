@@ -7,10 +7,43 @@
 <style>
 *{box-sizing:border-box}html{overflow-anchor:none;scroll-padding-top:66px;--size:1}body{margin:0;background:#fffcf5;color:#182f44;font-family:"Noto Serif Devanagari","Kohinoor Devanagari",Mangal,serif}a{text-decoration:none;color:inherit}a:hover{text-decoration:underline;text-underline-offset:5px}header,nav,article,.hero,.tools,footer{display:flex;align-items:center;justify-content:space-between}header{position:sticky;top:0;z-index:2;background:#fffcf5fa;border-bottom:1px solid #dfdacf;padding:0 5vw;height:64px;font:16px system-ui}.tools{gap:18px}button{font:inherit;color:inherit;background:none;border:1px solid #ddd3bf;border-radius:50%;width:38px;height:38px;cursor:pointer}button:disabled{opacity:.45;cursor:default}.hero{background:#14263b;color:#fff5db;padding:clamp(40px,6vw,100px) max(7vw,calc(50% - 510px));gap:48px}.hero img{width:32%;height:auto;box-shadow:0 14px 40px #0007;transform:rotate(2deg)}h1{font-size:clamp(32px,4.6vw,68px);margin:12px 0;line-height:1.5}.hero small{color:#ffba86;font-size:18px}.hero p{font-size:23px;margin:0 0 34px}.read{display:inline-block;background:#ffc492;color:#172c41;padding:13px 26px 10px;border-radius:30px;font-size:19px}main{width:min(1060px,88%);margin:auto}#intro,article{padding:80px 4%;border-bottom:1px solid #ded5c3}#intro{text-align:center}h2,small{color:#994121;font-weight:500}h2{font-size:19px;margin:0 0 30px}#intro h2,#contents h2{font-size:30px}#contents{padding:60px 0}nav{flex-wrap:wrap;gap:20px}nav a{font-size:21px;flex:1 1 200px;border-top:1px solid #ccbfa9;padding:15px 0}small{display:block;margin-bottom:9px}.lines{font-size:calc(clamp(21px,2.1vw,30px) * var(--size));line-height:1.8;overflow-wrap:anywhere}.lines p{margin:0 0 1em}.lines p:last-child{margin:0}article{min-height:70vh;gap:5%}article>div{flex:1;min-width:0}article img{width:46%;height:auto;mix-blend-mode:multiply}article:nth-of-type(even){flex-direction:row-reverse}footer{padding:48px 0;font-size:18px}
 @media(max-width:760px){header{font-size:14px;padding:0 4vw}.tools{gap:9px}.hero{flex-direction:column-reverse;text-align:center;gap:26px}.hero img{width:min(46vw,210px)}.hero p{margin-bottom:18px}.hero small{font-size:16px}article,article:nth-of-type(even){flex-direction:column;justify-content:center;gap:34px;padding:56px 0}article img{width:min(100%,390px)}article>div{flex:none;max-width:100%}#intro{padding:52px 0}.lines{font-size:calc(clamp(18px,5.3vw,24px) * var(--size))}nav{gap:4px}nav a{flex-basis:100%}nav small{float:right;font-size:16px}}
+
+[hidden]{display:none!important}
+.cards .hero:focus{outline:none}.cards{background:#f3eee4}
+.cards header{background:#fffdf8}
+.cards main{width:min(1060px,94%);padding:clamp(12px,3vh,32px) 0 104px}
+.cards .hero{min-height:calc(100svh - 64px)}
+.cards article,.cards section{border:1px solid #e2d9c8;border-radius:18px;background:#fffcf5;box-shadow:0 8px 32px #5038170e;padding:clamp(28px,5vw,64px);outline:none}
+.cards article{flex-direction:row;min-height:calc(94svh - 164px);gap:4%}
+.cards article img{width:45%}
+.cards .lines{font-size:calc(clamp(22px,2vw,28px)*var(--size));line-height:1.7}
+.cards #intro .lines{font-size:calc(21px * var(--size))}
+.cards .lines p{margin-bottom:.65em}
+.cards .lines p:last-child{margin-bottom:0}
+#pager{position:fixed;inset:auto 0 0;background:#fffdf8f7;border-top:1px solid #ddd3bf;padding:12px 4vw calc(12px + env(safe-area-inset-bottom));z-index:3}
+#pager>div{max-width:970px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:8px}
+#pager a,.back{border:1px solid #b9b0a0;padding:11px 22px 8px;border-radius:30px;font:17px/1.6 system-ui;text-align:center}
+#pager a:hover,.back:hover{background:#f2dfc4;text-decoration:none}
+#pager #next{background:#172f44;color:white;border-color:#172f44}
+#pager #next:hover{background:#29526b}
+#count{font:16px system-ui;color:#71432b}
+#track{position:absolute;inset:0 auto auto 0;height:3px;background:#bd623b}
+.back{display:inline-block;margin-top:32px}
+@media(max-width:760px){
+ .cards article{flex-direction:column;gap:20px;padding:30px 15px;min-height:calc(100svh - 165px)}
+ .cards article img{width:min(92%,350px)}
+ .cards article>div{max-width:100%}
+ .cards h2{font-size:17px;margin-bottom:20px}
+ .cards .lines,.cards #intro .lines{font-size:calc(clamp(18px,5.4vw,23px)*var(--size))}
+ .cards section{padding:28px 14px}
+ #pager a{padding:10px 15px 8px;font-size:16px}
+ #count{font-size:14px}
+ .cards .hero{justify-content:center}
+}
 </style>
 <body id="top">
 <header><a href="../index.html" lang="en">← Anand Rai</a><div class="tools"><a href="#contents">अनुक्रम</a><button aria-label="अक्षर छोटे करें" id="less">अ−</button><button aria-label="अक्षर बड़े करें" id="more">अ+</button></div></header>
-<div class="hero"><div><small>सचित्र कविता संग्रह　·　४० कविताएँ</small><h1>ख़्वाब की खिड़की से</h1><p>आनंद राय</p><a class="read" href="#intro">पढ़ना शुरू करें　↓</a></div><img src="cover.jpg" alt="रेल की खिड़की के बाहर ढलता सूरज और भीतर चाय का कुल्हड़" width="864" height="1296"></div>
+<div class="hero"><div><small>सचित्र कविता संग्रह　·　४० कविताएँ</small><h1>ख़्वाब की खिड़की से</h1><p>आनंद राय</p><a class="read" href="#intro">पढ़ना शुरू करें　→</a></div><img src="cover.jpg" alt="रेल की खिड़की के बाहर ढलता सूरज और भीतर चाय का कुल्हड़" width="864" height="1296"></div>
 <main>
 <section id="intro"><h2>सफ़र से पहले</h2><div class="lines"><p>बचपन में खिड़की वाली सीट के लिए<br>ख़ूब झगड़ता था मैं।</p><p>ज़िद थी,<br>गाँव का पीपल सबसे पहले<br>मुझे दिखे।</p><p>इस बार तुम बैठो खिड़की के पास।</p><p>मुझे देखना है,<br>तुम्हारी आँखों में मेरा गाँव<br>कैसा दिखता है।</p></div></section>
 <section id="contents"><h2>अनुक्रम</h2><nav><a href="#p1"><small>१ – १०</small>खिड़की के उस पार</a><a href="#p11"><small>११ – २०</small>शहर के हिस्से</a><a href="#p21"><small>२१ – ३०</small>हम दोनों के दरमियाँ</a><a href="#p31"><small>३१ – ४०</small>सूने घर में भी</a></nav></section>
@@ -68,5 +101,62 @@ function adjust(delta){
  if(row){const restore=()=>window.scrollTo(0,window.scrollY+row.getBoundingClientRect().top-top);requestAnimationFrame(restore);}
 }
 less.onclick=()=>adjust(-1);more.onclick=()=>adjust(1);
+</script>
+
+<aside id="pager" aria-label="पन्ने" hidden><span id="track"></span><div><a id="prev">← पिछला</a><span id="count" aria-live="polite"></span><a id="next">अगला →</a></div></aside>
+<script>
+const $=s=>document.querySelector(s);
+const pages=[$('.hero'),$('#intro'),...document.querySelectorAll('article')];
+const contents=$('#contents'), pager=$('#pager'), prev=$('#prev'),next=$('#next');
+const back=document.createElement('a');
+back.className='back';contents.append(back);
+$('footer').hidden=true;
+document.body.classList.add('cards');
+const num=n=>String(n).replace(/[0-9]/g,c=>'०१२३४५६७८९'[+c]);
+const href=i=>i===0?'#top':'#'+pages[i].id;
+let idx=0;
+function show(){
+ const id=location.hash.slice(1),menu=id==='contents';
+ if(!menu)idx=Math.max(0,pages.findIndex(e=>e.id===id));
+ pages.forEach((e,i)=>e.hidden=menu||i!==idx);
+ $('.hero').hidden=menu||idx!==0;
+ $('main').hidden=!menu&&idx===0;
+ contents.hidden=!menu;
+ back.href=href(idx);back.textContent=idx?'← पढ़ना जारी रखें':'← मुखपृष्ठ';
+ pager.hidden=menu||idx===0;
+ if(!pager.hidden){
+   prev.href=href(idx-1);
+   const last=idx===pages.length-1;
+   next.href=last?'#top':href(idx+1);
+   next.textContent=last?'आरंभ ↺':'अगला →';
+   $('#count').textContent=idx===1?'भूमिका':num(idx-1)+' / '+num(pages.length-2);
+   $('#track').style.width=100*(idx-1)/(pages.length-2)+'%';
+ }
+ const current=menu?contents:pages[idx];
+ current.tabIndex=-1;
+ if(!pager.contains(document.activeElement)||pager.hidden)current.focus({preventScroll:true});
+ window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',show);
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+show();
+function turn(direction){
+ if(!contents.hidden||window.getSelection().toString())return;
+ const i=idx+direction;
+ if(i>=0&&i<pages.length)location.hash=href(i);
+}
+document.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
+ if(e.key==='ArrowLeft')turn(-1);
+ if(e.key==='ArrowRight')turn(1);
+ if(e.key==='Escape'&&!contents.hidden)location.hash=href(idx);
+});
+let start;
+document.addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null},{passive:true});
+document.addEventListener('touchend',e=>{
+ if(!start||e.touches.length||window.visualViewport?.scale>1)return;
+ const dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY;
+ start=null;if(Math.abs(dx)>65&&Math.abs(dx)>2*Math.abs(dy))turn(dx<0?1:-1);
+},{passive:true});
 </script>
 </body></html>
