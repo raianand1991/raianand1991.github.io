@@ -42,6 +42,7 @@
 }
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
 .actions button,#share-panel button,#wa{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:24px;border:1px solid #cfc3b2;width:auto;height:auto;min-height:44px;padding:9px 16px;font:16px system-ui;color:#172f44}
+.actions button{width:44px;height:44px;padding:0;border-radius:50%}
 .actions button:hover,#share-panel button:hover{background:#f6ecdc}
 .actions .heart[aria-pressed=true]{color:#ac303b;background:#ffece9;border-color:#eab4af}
 .heart[aria-pressed=true] svg{fill:currentColor}
@@ -175,7 +176,6 @@ function notifyReader(s){
 function paint(p){
  const on=liked.has(p.id),btn=p.querySelector('.heart');
  btn.setAttribute('aria-pressed',String(on));
- btn.querySelector('span').textContent=on?'पसंद है':'पसंद';
 }
 function sharePoem(p){
  const url='https://raianand1991.github.io/poetry/#'+p.id;
@@ -198,7 +198,7 @@ function sharePoem(p){
 }
 for(const p of poems){
  const bar=document.createElement('div');bar.className='actions';
- bar.innerHTML='<button class="heart">'+heart+'<span></span></button><button class="share">'+send+'शेयर करें</button>';
+ bar.innerHTML='<button class="heart" aria-label="पसंद">'+heart+'</button><button class="share" aria-label="शेयर करें">'+send+'</button>';
  p.querySelector('.lines').after(bar);
  try{if(localStorage.getItem(key+p.id)==='1')liked.add(p.id)}catch{}
  paint(p);
