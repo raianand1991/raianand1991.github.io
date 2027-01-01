@@ -65,13 +65,44 @@
 .hero .other img,.other img{width:40px;height:60px;transform:none;box-shadow:0 3px 8px #0003}
 .other small,.hero .other small{font-size:14px;margin-bottom:4px}
 @media(max-width:760px){.hero .other{margin:24px auto 0}.hero>img{width:min(40vw,195px)}.hero .other,.other{font-size:17px}}
+
+.hero.shelf{display:flex;flex-direction:column;justify-content:center;align-items:center;background:#f9f5eb;color:#172f44;text-align:center;padding:34px 4vw 48px;gap:28px}
+.shelf h1{font-size:clamp(31px,3.3vw,48px);line-height:1.4;margin:0}
+.shelf .author{display:flex;align-items:center;justify-content:center;gap:15px;color:#8d432e;font-size:19px;margin-top:5px}
+.author:before,.author:after{content:"";width:40px;height:1px;background:#cbab86}
+.books{display:grid;grid-template-columns:1fr 1fr;gap:26px;width:min(100%,940px)}
+.book{background:radial-gradient(ellipse at 50% 30%,#34506c,#13263c 77%);color:#fff2dd;border-radius:20px;box-shadow:0 10px 25px #33281e19;overflow:hidden}
+.book.green{background:radial-gradient(ellipse at 50% 30%,#286052,#062f31 77%)}
+.book>a:first-child{display:flex;flex-direction:column;align-items:center;padding:32px 12px 24px;text-decoration:none}
+.shelf .book img{width:clamp(160px,26vh,245px);max-width:75%;height:auto;transform:none;box-shadow:0 10px 24px #0006,0 0 0 1px #ffffff26;border-radius:2px 5px 5px 2px}
+.book strong{display:block;font-size:clamp(23px,2.35vw,32px);line-height:1.5;margin:22px 0 4px}
+.book .caption{font-size:16px;color:#f4c999;display:block}
+.book .open{display:inline-block;margin-top:18px;padding:10px 24px 8px;background:#ffd3aa;color:#182f44;border-radius:30px;font:600 16px system-ui}
+.book .open b{margin-left:10px}
+.book>a:first-child:hover .open{background:#fff2dc}
+.book a:focus-visible{outline:3px solid #ffc084;outline-offset:-5px}
+.book .resume{display:block;font:16px system-ui;padding:14px;border-top:1px solid #ffffff38}
+header .library{color:#91402b;font-weight:600}
+@media(max-width:700px){
+ .hero.shelf{padding:26px 4vw;gap:20px}
+ .books{grid-template-columns:1fr;width:min(100%,460px);gap:16px}
+ .book>a:first-child{display:grid;grid-template-columns:36% 1fr;text-align:left;gap:16px;padding:20px 16px}
+ .shelf .book img{max-width:100%;width:100%}
+ .book strong{font-size:clamp(19px,5.4vw,26px);margin:0 0 7px}
+ .book .caption{font-size:14px;line-height:1.5}
+ .book .open{font-size:14px;padding:8px 14px;margin-top:14px}
+ .book .open b{margin-left:4px}
+ .book .resume{font-size:14px;padding:10px}
+ .tools{gap:7px}header{padding:0 3vw}
+}
+@media(max-width:375px){header .home{font-size:0}header .home:before{content:'← Anand';font-size:14px}}
 </style>
 <body id="top">
-<header><a href="../index.html" lang="en">← Anand Rai</a><div class="tools"><a href="#contents">अनुक्रम</a><button aria-label="अक्षर छोटे करें" id="less">अ−</button><button aria-label="अक्षर बड़े करें" id="more">अ+</button></div></header>
-<div class="hero"><div><small>गुज़रते 2026 को मेरा नज़राना</small><h1>ख़्वाब की खिड़की से</h1><p>आनंद राय</p><a class="read" href="#intro">पढ़ना शुरू करें　→</a><a class="other" href="adhuri/"><img src="adhuri/cover.jpg" width="40" height="60" alt=""><span><small>दूसरा संग्रह पढ़ें</small>अधूरी ख़्वाहिशों के नाम　→</span></a></div><img src="cover.jpg?v=2026" alt="रेल की खिड़की के बाहर ढलता सूरज और भीतर चाय का कुल्हड़" width="864" height="1296"></div>
+<header><a class="home" href="../index.html" lang="en">← Anand Rai</a><div class="tools"><a class="library" href="#top">दोनों किताबें</a><a href="#contents">अनुक्रम</a><button aria-label="अक्षर छोटे करें" id="less">अ−</button><button aria-label="अक्षर बड़े करें" id="more">अ+</button></div></header>
+<div class="hero shelf"><div><h1>कविता संग्रह</h1><div class="author">आनंद राय</div></div><div class="books"><div class="book "><a href="#intro"><img src="cover.jpg?v=2026" alt="" width="864" height="1296"><span><strong>ख़्वाब की खिड़की से</strong><span class="caption">गुज़रते 2026 को मेरा नज़राना</span><span class="open">पढ़ना शुरू करें <b>→</b></span></span></a><a class="resume" data-base="" hidden></a></div><div class="book green"><a href="adhuri/#intro"><img src="adhuri/cover.jpg" alt="" width="864" height="1296"><span><strong>अधूरी ख़्वाहिशों के नाम</strong><span class="caption">दूसरा कविता संग्रह</span><span class="open">पढ़ना शुरू करें <b>→</b></span></span></a><a class="resume" data-base="adhuri/" hidden></a></div></div></div>
 <main>
 <section id="intro"><h2>सफ़र से पहले</h2><div class="lines"><p>बचपन में खिड़की वाली सीट के लिए<br>ख़ूब झगड़ता था मैं।</p><p>ज़िद थी,<br>गाँव का पीपल सबसे पहले<br>मुझे दिखे।</p><p>इस बार तुम बैठो खिड़की के पास।</p><p>मुझे देखना है,<br>तुम्हारी आँखों में मेरा गाँव<br>कैसा दिखता है।</p></div></section>
-<section id="contents"><h2>अनुक्रम</h2><nav><a href="#p1"><small>१ – १०</small>खिड़की के उस पार</a><a href="#p11"><small>११ – २०</small>शहर के हिस्से</a><a href="#p21"><small>२१ – ३०</small>हम दोनों के दरमियाँ</a><a href="#p31"><small>३१ – ४०</small>सूने घर में भी</a></nav><a class="other" href="adhuri/"><img src="adhuri/cover.jpg" width="40" height="60" alt=""><span><small>दूसरा संग्रह पढ़ें</small>अधूरी ख़्वाहिशों के नाम　→</span></a></section>
+<section id="contents"><h2>अनुक्रम</h2><nav><a href="#p1"><small>१ – १०</small>खिड़की के उस पार</a><a href="#p11"><small>११ – २०</small>शहर के हिस्से</a><a href="#p21"><small>२१ – ३०</small>हम दोनों के दरमियाँ</a><a href="#p31"><small>३१ – ४०</small>सूने घर में भी</a></nav><a class="other" href="adhuri/#intro"><img src="adhuri/cover.jpg" width="40" height="60" alt=""><span><small>दूसरा संग्रह पढ़ें</small>अधूरी ख़्वाहिशों के नाम　→</span></a></section>
 <article id="p1"><div><h2><a href="#p1">१　·　खिड़की के उस पार</a></h2><div class="lines"><p>हर सुबह होते ही<br>हम काम पे न जाएँगे।</p><p>आज रात ही<br>ख़्वाब की खिड़की के रास्ते,<br>हौसले की ट्रेन पकड़,<br>भाग जाएँगे।</p></div></div><img src="1.jpg" alt="" loading="lazy" width="768" height="512"></article>
 <article id="p2"><div><h2><a href="#p2">२　·　खिड़की के उस पार</a></h2><div class="lines"><p>मैं अक्सर रेल की यात्रा करता हूँ,<br>ख़ुश होता हूँ जब<br>खेत-खलिहानों को<br>हरे मैदानों को<br>खिलखिलाते बच्चों को<br>खिड़की से<br>झाँका करता हूँ।</p><p>अजीब सा सुकून मिलता है<br>जब ढलती शाम का उदासी<br>उभरती सुबह की लालिमा<br>देखता गुज़रता हूँ।</p><p>वक़्त तो बचा सकता हूँ<br>प्लेन की यात्रा कर,<br>पर ख़ुद से मिलने हो तो<br>मैं अक्सर रेल की यात्रा करता हूँ।</p></div></div><img src="2.jpg" alt="" loading="lazy" width="768" height="512"></article>
 <article id="p3"><div><h2><a href="#p3">३　·　खिड़की के उस पार</a></h2><div class="lines"><p>हमें मंज़िल से कोई<br>वास्ता ही नहीं।<br>हम रास्तों के थे,<br>रास्तों में हैं।</p></div></div><img src="3.jpg" alt="" loading="lazy" width="768" height="512"></article>
@@ -307,6 +338,19 @@ function show(){
    $('#track').style.width=100*(idx-1)/(pages.length-2)+'%';
  }
  if(idx>=2&&!menu&&!counts.size)readCounts();
+ const shelf=!menu&&idx===0;
+ $('.tools').hidden=shelf;
+ try{
+  if(!menu&&idx>=2)localStorage.setItem('poetry:bookmark:0',String(idx-1));
+  if(shelf)document.querySelectorAll('.resume').forEach((a,k)=>{
+   const last=Number(localStorage.getItem('poetry:bookmark:'+k));
+   a.hidden=!(Number.isInteger(last)&&last>=1&&last<=[40,32][k]);
+   if(!a.hidden){
+    a.href=a.dataset.base+'#p'+last;
+    a.textContent='कविता '+num(last)+' से आगे पढ़ें →';
+   }
+  });
+ }catch{}
  const current=menu?contents:pages[idx];
  current.tabIndex=-1;
  if(!pager.contains(document.activeElement)||pager.hidden)current.focus({preventScroll:true});
@@ -319,7 +363,7 @@ setInterval(readCounts,15000);
 document.addEventListener('visibilitychange',readCounts);
 window.addEventListener('online',readCounts);
 function turn(direction){
- if(panel.open||!contents.hidden||window.getSelection().toString())return;
+ if(idx===0||panel.open||!contents.hidden||window.getSelection().toString())return;
  const i=idx+direction;
  if(i>=0&&i<pages.length)location.hash=href(i);
 }
